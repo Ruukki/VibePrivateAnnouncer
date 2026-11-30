@@ -47,41 +47,40 @@ public class MainWindow : Window, IDisposable
         if (ImGui.Button("Settings"))
             _plugin.ToggleConfigUi();
 
-        // status line
         var shiftStatus = _plugin.Scheduler.IsShiftActive ? "ACTIVE" : "INACTIVE";
         ImGui.Text($"Shift: {shiftStatus} | {_status}");
-
         ImGui.Separator();
 
-        using var child = ImRaii.Child("Messages", Vector2.Zero, true);
-        if (!child.Success) return;
-
-        var messages = _plugin.Scheduler.Messages;
-        if (messages.Count == 0)
+        // Scrollable area for the messages
+        var available = ImGui.GetContentRegionAvail();
+        if (ImGui.BeginChild("MessagesScroll", available, true, ImGuiWindowFlags.HorizontalScrollbar))
         {
-            ImGui.Text("No messages loaded.");
-            return;
-        }
-
-        if (ImGui.BeginTable("msgTable", 3, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.ScrollY))
-        {
-            ImGui.TableSetupColumn("Time");
-            ImGui.TableSetupColumn("Command");
-            ImGui.TableSetupColumn("Status");
-            ImGui.TableHeadersRow();
-
-            foreach (var msg in messages)
+            var messages = _plugin.Scheduler.Messages;
+            if (messages.Count == 0)
             {
-                ImGui.TableNextRow();
-                ImGui.TableNextColumn();
-                ImGui.Text(msg.Time.ToString(@"hh\:mm"));
-                ImGui.TableNextColumn();
-                ImGui.Text(msg.CommandText);
-                ImGui.TableNextColumn();
-                ImGui.Text(msg.SentThisShift ? "Sent" : "Pending");
+                ImGui.Text("No messages loaded.");
             }
-            ImGui.EndTable();
+            else if (ImGui.BeginTable("msgTable", 3, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.ScrollY | ImGuiTableFlags.ScrollX))
+            {
+                ImGui.TableSetupColumn("Time", ImGuiTableColumnFlags.WidthFixed, 80);
+                ImGui.TableSetupColumn("Command", ImGuiTableColumnFlags.WidthStretch);
+                ImGui.TableSetupColumn("Status", ImGuiTableColumnFlags.WidthFixed, 80);
+                ImGui.TableHeadersRow();
+
+                foreach (var msg in messages)
+                {
+                    ImGui.TableNextRow();
+                    ImGui.TableNextColumn();
+                    ImGui.Text(msg.Time.ToString(@"hh\:mm"));
+                    ImGui.TableNextColumn();
+                    ImGui.Text(msg.CommandText);
+                    ImGui.TableNextColumn();
+                    ImGui.Text(msg.SentThisShift ? "Sent" : "Pending");
+                }
+                ImGui.EndTable();
+            }
         }
+        ImGui.EndChild();
     }
 
     private async Task LoadAsync()
