@@ -11,14 +11,14 @@
                  "kinky"
              ],
     "InternalName":  "VibePrivateAnnouncer",
-    "AssemblyVersion":  "2026.11.30.1605",
-    "TestingAssemblyVersion":  "2026.11.30.1605",
+    "AssemblyVersion":  "2026.11.30.1629",
+    "TestingAssemblyVersion":  "2026.11.30.1629",
     "DalamudApiLevel":  15,
     "RepoUrl":  "https://github.com/Ruukki/VibePrivateAnnouncer",
     "IsHide":  "False",
     "IsTestingExclusive":  "False",
     "DownloadCount":  420,
     "LastUpdate":  1618608322,
-    "DownloadLinkInstall":  "https://github.com/Ruukki/VibePrivateAnnouncer/releases/download/2026.11.30.1605/VibePrivateAnnouncer.zip",
-    "DownloadLinkUpdate":  "https://github.com/Ruukki/VibePrivateAnnouncer/releases/download/2026.11.30.1605/VibePrivateAnnouncer.zip"
+    "DownloadLinkInstall":  "https://github.com/Ruukki/VibePrivateAnnouncer/releases/download/2026.11.30.1629/VibePrivateAnnouncer.zip",
+    "DownloadLinkUpdate":  "https://github.com/Ruukki/VibePrivateAnnouncer/releases/download/2026.11.30.1629/VibePrivateAnnouncer.zip"
 }]
