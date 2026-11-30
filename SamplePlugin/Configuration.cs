@@ -1,17 +1,17 @@
-﻿using Dalamud.Configuration;
-using System;
+using Dalamud.Configuration;
+using System.Collections.Generic;
 
 namespace SamplePlugin;
 
-[Serializable]
 public class Configuration : IPluginConfiguration
 {
-    public int Version { get; set; } = 0;
+    public int Version { get; set; } = 3;
 
-    public bool IsConfigWindowMovable { get; set; } = true;
-    public bool SomePropertyToBeSavedAndWithADefault { get; set; } = true;
+    public string SpreadsheetId { get; set; } = string.Empty;
+    public string ServiceAccountJsonPath { get; set; } = string.Empty; // full path to the .json key file
 
-    // The below exists just to make saving less cumbersome
+    public List<string> SentThisShiftIds { get; set; } = new();
+
     public void Save()
     {
         Plugin.PluginInterface.SavePluginConfig(this);

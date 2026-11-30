@@ -1,59 +1,57 @@
-﻿using System;
-using System.Numerics;
-using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Windowing;
+using ImGuiNET;
+using System;
+using System.Numerics;
 
 namespace SamplePlugin.Windows;
 
 public class ConfigWindow : Window, IDisposable
 {
-    private readonly Configuration configuration;
+    private readonly Configuration _config;
+    private readonly Plugin _plugin;
 
-    // We give this window a constant ID using ###.
-    // This allows for labels to be dynamic, like "{FPS Counter}fps###XYZ counter window",
-    // and the window ID will always be "###XYZ counter window" for ImGui
-    public ConfigWindow(Plugin plugin) : base("A Wonderful Configuration Window###With a constant ID")
+    private string _spreadsheetId = string.Empty;
+    private string _serviceAccountPath = string.Empty;
+
+    public ConfigWindow(Plugin plugin, Configuration config) : base("VibePrivateAnnouncer Config###VPAConfig")
     {
-        Flags = ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar |
-                ImGuiWindowFlags.NoScrollWithMouse;
+        _plugin = plugin;
+        _config = config;
 
-        Size = new Vector2(232, 90);
-        SizeCondition = ImGuiCond.Always;
-
-        configuration = plugin.Configuration;
-    }
-
-    public void Dispose() { }
-
-    public override void PreDraw()
-    {
-        // Flags must be added or removed before Draw() is being called, or they won't apply
-        if (configuration.IsConfigWindowMovable)
+        SizeConstraints = new WindowSizeConstraints
         {
-            Flags &= ~ImGuiWindowFlags.NoMove;
-        }
-        else
-        {
-            Flags |= ImGuiWindowFlags.NoMove;
-        }
+            MinimumSize = new Vector2(500, 200),
+            MaximumSize = new Vector2(800, 400)
+        };
+
+        // load current values into locals
+        _spreadsheetId = _config.SpreadsheetId ?? string.Empty;
+        _serviceAccountPath = _config.ServiceAccountJsonPath ?? string.Empty;
     }
 
     public override void Draw()
     {
-        // Can't ref a property, so use a local copy
-        var configValue = configuration.SomePropertyToBeSavedAndWithADefault;
-        if (ImGui.Checkbox("Random Config Bool", ref configValue))
+        ImGui.Text("Spreadsheet ID");
+        if (ImGui.InputText("##spreadsheetId", ref _spreadsheetId, 128))
         {
-            configuration.SomePropertyToBeSavedAndWithADefault = configValue;
-            // Can save immediately on change if you don't want to provide a "Save and Close" button
-            configuration.Save();
+            _config.SpreadsheetId = _spreadsheetId;
         }
 
-        var movable = configuration.IsConfigWindowMovable;
-        if (ImGui.Checkbox("Movable Config Window", ref movable))
+        ImGui.Spacing();
+        ImGui.Text("Service Account JSON Path");
+        if (ImGui.InputText("##saPath", ref _serviceAccountPath, 512))
         {
-            configuration.IsConfigWindowMovable = movable;
-            configuration.Save();
+            _config.ServiceAccountJsonPath = _serviceAccountPath;
+        }
+
+        ImGui.TextDisabled("Paste the full path to your service account .json file");
+
+        ImGui.Spacing();
+        if (ImGui.Button("Save"))
+        {
+            _config.Save();
         }
     }
+
+    public void Dispose() { }
 }
