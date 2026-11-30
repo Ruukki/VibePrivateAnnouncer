@@ -30,16 +30,29 @@ public class GoogleSheetService : IDisposable
 
         EnsureService();
 
-        var range = "plugin!A2:H6";
+        // Read A2:H8 so we get intro (A2), time rows (A3:H7), and outro (A8)
+        var range = "plugin!A2:H8";
         var request = _sheetsService!.Spreadsheets.Values.Get(_config.SpreadsheetId, range);
         var response = await request.ExecuteAsync();
 
         var messages = new List<ScheduledMessage>();
-        if (response.Values == null)
+        if (response.Values == null || response.Values.Count == 0)
             return messages;
 
-        foreach (var row in response.Values)
+        // A2 = intro (row index 0)
+        string? intro = response.Values.Count > 0 && response.Values[0].Count > 0
+            ? response.Values[0][0]?.ToString()?.Trim()
+            : null;
+
+        // A8 = outro (row index 6, because A2 is index 0)
+        string? outro = response.Values.Count > 6 && response.Values[6].Count > 0
+            ? response.Values[6][0]?.ToString()?.Trim()
+            : null;
+
+        // Time rows are A3:H7 → indices 1 through 5
+        for (int rowIndex = 1; rowIndex <= 5 && rowIndex < response.Values.Count; rowIndex++)
         {
+            var row = response.Values[rowIndex];
             if (row.Count == 0 || string.IsNullOrWhiteSpace(row[0]?.ToString()))
                 continue;
 
@@ -47,6 +60,14 @@ public class GoogleSheetService : IDisposable
             if (!TimeSpan.TryParse(timeText, out var time))
                 continue;
 
+            // Intro first
+            if (!string.IsNullOrWhiteSpace(intro))
+            {
+                var introCmd = intro.StartsWith("/") ? intro : "/" + intro;
+                messages.Add(new ScheduledMessage { Time = time, RawText = introCmd });
+            }
+
+            // Then the messages from this row (columns B-H)
             for (int col = 1; col < row.Count && col <= 7; col++)
             {
                 var text = row[col]?.ToString()?.Trim();
@@ -56,12 +77,14 @@ public class GoogleSheetService : IDisposable
                 if (!text.StartsWith("/"))
                     text = "/" + text;
 
-                messages.Add(new ScheduledMessage
-                {
-                    Time = time,
-                    RawText = text
-                    // Id is computed / readonly — do not set it
-                });
+                messages.Add(new ScheduledMessage { Time = time, RawText = text });
+            }
+
+            // Outro last
+            if (!string.IsNullOrWhiteSpace(outro))
+            {
+                var outroCmd = outro.StartsWith("/") ? outro : "/" + outro;
+                messages.Add(new ScheduledMessage { Time = time, RawText = outroCmd });
             }
         }
 
