@@ -1,16 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.0.0.1</Version>
+    <Version>2026.11.30.1605</Version>
     <Author>ruukki</Author>
-      <AssemblyName>VibePrivateAnnouncer</AssemblyName>
+    <AssemblyName>VibePrivateAnnouncer</AssemblyName>
     <Name>VibePrivateAnnouncer</Name>
     <Punchline>A short one-liner that shows up in /xlplugins.</Punchline>
     <Description>A brief overview of what your plugin does, highlighting its key features.
 This is shown when the user expands the plugin entry in /xlplugins.</Description>
     <RepoUrl>https://github.com/ruukki/VibePrivateAnnouncer</RepoUrl>
-    <Tags></Tags>
-      <UseWindowsForms>true</UseWindowsForms>
+    <Tags>
+    </Tags>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyVersion>2026.11.30.1605</AssemblyVersion>
+    <FileVersion>2026.11.30.1605</FileVersion>
+    <InformationalVersion>2026.11.30.1605</InformationalVersion>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="repo.json" />

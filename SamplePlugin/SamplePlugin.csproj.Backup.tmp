@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.0.0.1</Version>
+    <Author>ruukki</Author>
+      <AssemblyName>VibePrivateAnnouncer</AssemblyName>
+    <Name>VibePrivateAnnouncer</Name>
+    <Punchline>A short one-liner that shows up in /xlplugins.</Punchline>
+    <Description>A brief overview of what your plugin does, highlighting its key features.
+This is shown when the user expands the plugin entry in /xlplugins.</Description>
+    <RepoUrl>https://github.com/ruukki/VibePrivateAnnouncer</RepoUrl>
+    <Tags></Tags>
+      <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="repo.json" />
+    <Content Include="VibePrivateAnnouncer.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="release.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.Apis.Sheets.v4" Version="1.78.0.4330" />
+  </ItemGroup>
+</Project>
