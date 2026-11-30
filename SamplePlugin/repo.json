@@ -1,0 +1,25 @@
+[
+    {
+        "Contributors": [
+        ],
+        "Author": "ruukki",
+        "Name": "VibePrivateAnnouncer",
+        "Punchline": "Nothing suspicious around here",
+        "Description": "Smth smth annoucne",
+        "ApplicableVersion": "any",
+        "Tags": [
+            "kinky"
+        ],
+        "InternalName": "VibePrivateAnnouncer",
+        "AssemblyVersion": "2026.10.02.1740",
+        "TestingAssemblyVersion": "2026.10.02.1740",
+        "DalamudApiLevel": 15,
+        "RepoUrl": "https://github.com/Ruukki/VibePrivateAnnouncer",
+        "IsHide": "False",
+        "IsTestingExclusive": "False",
+        "DownloadCount": 420,
+        "LastUpdate": 1618608322,
+        "DownloadLinkInstall": "https://github.com/Ruukki/VibePrivateAnnouncer/releases/download/2026.10.02.1740/VibePrivateAnnouncer.zip",
+        "DownloadLinkUpdate": "https://github.com/Ruukki/VibePrivateAnnouncer/releases/download/2026.10.02.1740/VibePrivateAnnouncer.zip"
+    }
+]

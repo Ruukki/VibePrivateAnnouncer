@@ -17,6 +17,7 @@ public sealed class MessageScheduler : IDisposable
     private readonly Configuration _config;
     private readonly IChatGui _chatGui;
     private readonly List<ScheduledMessage> _messages = new();
+    public bool IsShiftActive { get; private set; } = false;
 
     public IReadOnlyList<ScheduledMessage> Messages => _messages;
 
@@ -26,6 +27,7 @@ public sealed class MessageScheduler : IDisposable
         _log = log;
         _config = config;
         _chatGui = chatGui;
+        IsShiftActive = _config.IsShiftActive;
     }
 
     public void SetMessages(List<ScheduledMessage> messages)
@@ -43,12 +45,25 @@ public sealed class MessageScheduler : IDisposable
 
     public void BeginNewShift()
     {
-        foreach (var m in _messages)
-            m.SentThisShift = false;
+        IsShiftActive = true;
+        _config.IsShiftActive = true;
 
-        _config.SentThisShiftIds = new List<string>();
+        // clear sent flags for the new shift
+        foreach (var msg in Messages)
+            msg.SentThisShift = false;
+
+        _config.SentThisShiftIds.Clear();
         _config.Save();
-        _log.Information("New shift started – all sent flags cleared.");
+
+        Plugin.Log.Information("Shift started.");
+    }
+
+    public void EndShift()
+    {
+        IsShiftActive = false;
+        _config.IsShiftActive = false;
+        _config.Save();
+        Plugin.Log.Information("Shift ended. Message sending disabled.");
     }
 
     public void SendTestMessages()
@@ -70,6 +85,9 @@ public sealed class MessageScheduler : IDisposable
 
     public void Update()
     {
+        if (!IsShiftActive)
+            return;
+
         if (!_clientState.IsLoggedIn || _messages.Count == 0)
             return;
 

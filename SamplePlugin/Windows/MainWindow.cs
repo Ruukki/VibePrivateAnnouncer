@@ -36,6 +36,10 @@ public class MainWindow : Window, IDisposable
             _plugin.Scheduler.BeginNewShift();
 
         ImGui.SameLine();
+        if (ImGui.Button("End shift"))
+            _plugin.Scheduler.EndShift();
+
+        ImGui.SameLine();
         if (ImGui.Button("Send test messages"))
             _plugin.Scheduler.SendTestMessages();
 
@@ -43,7 +47,10 @@ public class MainWindow : Window, IDisposable
         if (ImGui.Button("Settings"))
             _plugin.ToggleConfigUi();
 
-        ImGui.Text(_status);
+        // status line
+        var shiftStatus = _plugin.Scheduler.IsShiftActive ? "ACTIVE" : "INACTIVE";
+        ImGui.Text($"Shift: {shiftStatus} | {_status}");
+
         ImGui.Separator();
 
         using var child = ImRaii.Child("Messages", Vector2.Zero, true);

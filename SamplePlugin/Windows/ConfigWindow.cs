@@ -1,7 +1,8 @@
 using Dalamud.Interface.Windowing;
-using ImGuiNET;
+using Dalamud.Bindings.ImGui;
 using System;
 using System.Numerics;
+using System.Windows.Forms;
 
 namespace SamplePlugin.Windows;
 
@@ -24,7 +25,6 @@ public class ConfigWindow : Window, IDisposable
             MaximumSize = new Vector2(800, 400)
         };
 
-        // load current values into locals
         _spreadsheetId = _config.SpreadsheetId ?? string.Empty;
         _serviceAccountPath = _config.ServiceAccountJsonPath ?? string.Empty;
     }
@@ -39,16 +39,39 @@ public class ConfigWindow : Window, IDisposable
 
         ImGui.Spacing();
         ImGui.Text("Service Account JSON Path");
+        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - 80);
         if (ImGui.InputText("##saPath", ref _serviceAccountPath, 512))
         {
             _config.ServiceAccountJsonPath = _serviceAccountPath;
         }
 
-        ImGui.TextDisabled("Paste the full path to your service account .json file");
+        ImGui.SameLine();
+        if (ImGui.Button("Browse"))
+        {
+            BrowseForJson();
+        }
 
         ImGui.Spacing();
         if (ImGui.Button("Save"))
         {
+            _config.Save();
+        }
+    }
+
+    private void BrowseForJson()
+    {
+        using var dialog = new OpenFileDialog
+        {
+            Title = "Select Service Account JSON",
+            Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*",
+            CheckFileExists = true,
+            Multiselect = false
+        };
+
+        if (dialog.ShowDialog() == DialogResult.OK)
+        {
+            _serviceAccountPath = dialog.FileName;
+            _config.ServiceAccountJsonPath = _serviceAccountPath;
             _config.Save();
         }
     }
