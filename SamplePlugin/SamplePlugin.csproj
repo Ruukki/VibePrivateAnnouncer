@@ -3,6 +3,7 @@
   <PropertyGroup>
     <Version>0.0.0.1</Version>
     <Author>ruukki</Author>
+      <AssemblyName>VibePrivateAnnouncer</AssemblyName>
     <Name>VibePrivateAnnouncer</Name>
     <Punchline>A short one-liner that shows up in /xlplugins.</Punchline>
     <Description>A brief overview of what your plugin does, highlighting its key features.
